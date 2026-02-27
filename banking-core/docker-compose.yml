@@ -1,0 +1,46 @@
+version: '3.9'
+
+services:
+
+ gateway:
+  build: ./src/Gateway.API
+  ports:
+   - 8080:80
+
+ paymentapi:
+  build: ./src/Payment.API
+
+ transferapi:
+  build: ./src/Transfer.API
+
+ ledgerapi:
+  build: ./src/Ledger.API
+
+ fraudapi:
+  build: ./src/Fraud.API
+
+ worker:
+  build: ./src/Workers/Outbox.Worker
+
+ sql:
+  image: mcr.microsoft.com/mssql/server
+  environment:
+   SA_PASSWORD: Password123
+   ACCEPT_EULA: Y
+
+ rabbitmq:
+  image: rabbitmq:management
+  ports:
+   - 15672:15672
+
+ redis:
+  image: redis
+
+ jaeger:
+  image: jaegertracing/all-in-one
+
+ prometheus:
+  image: prom/prometheus
+
+ grafana:
+  image: grafana/grafana

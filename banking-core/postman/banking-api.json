@@ -1,0 +1,18 @@
+{
+  "info": {
+    "name": "Banking API"
+  },
+  "item": [
+    {
+      "name": "Create Payment",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/payments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":100}"
+        }
+      }
+    }
+  ]
+}
